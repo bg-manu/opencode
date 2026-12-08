@@ -15,10 +15,8 @@ Cursor background agents).
 |---|---|---|
 | `.agents/skills/<name>/` | The real files (single source of truth) | Codex, Cursor |
 | `.claude/skills/<name>` | Symlink to `../../.agents/skills/<name>` | Claude Code |
-
-There are no `.cursor/skills` or `.codex/skills` links on purpose: Cursor
-already loads `.agents/skills` (and `.claude/skills` for compatibility), and
-Codex reads `.agents/skills`. Extra links would make each skill show up twice.
+| `.codex/skills/<name>` | Symlink to `../../.agents/skills/<name>` | Codex |
+| `.cursor/skills/<name>` | Symlink to `../../.agents/skills/<name>` | Cursor |
 
 ## What you don't get from vendoring
 
@@ -36,6 +34,6 @@ git clone --depth 1 https://github.com/obra/superpowers /tmp/superpowers
 for s in /tmp/ponytail/skills/*/ /tmp/superpowers/skills/*/; do
   n=$(basename "$s")
   rm -rf ".agents/skills/$n" && cp -R "$s" ".agents/skills/$n"
-  ln -sfn "../../.agents/skills/$n" ".claude/skills/$n"
+  for t in .claude .codex .cursor; do ln -sfn "../../.agents/skills/$n" "$t/skills/$n"; done
 done
 ```
